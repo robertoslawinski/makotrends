@@ -1,7 +1,8 @@
 import dotenv from "dotenv";
 import mongoose from "mongoose";
 import { connectDb } from "../config/db.js";
-import { weeklyPredictions } from "../data/weeklyPredictions.js";
+import { weeklyPredictions, weeklyRoundOpensAt } from "../data/weeklyPredictions.js";
+import { validateWeeklyBatch } from "./validateWeeklyBatch.js";
 import Prediction from "../models/Prediction.js";
 import User from "../models/User.js";
 
@@ -10,54 +11,48 @@ dotenv.config();
 const adminEmail = process.env.ADMIN_EMAIL;
 
 const upsertWeeklyMarkets = async () => {
+  const now = new Date();
+  const opensAt = validateWeeklyBatch(weeklyRoundOpensAt, weeklyPredictions);
+  if (!opensAt || now < opensAt || now.getTime() >= opensAt.getTime() + 24 * 60 * 60 * 1000) {
+    console.log("No weekly batch in its publication window.");
+    return;
+  }
+  if (weeklyPredictions.some((market) => new Date(market.deadline) <= now)) {
+    throw new Error("Cannot publish a batch with an expired voting deadline");
+  }
+
   if (!adminEmail) {
     throw new Error("ADMIN_EMAIL is required");
   }
 
   await connectDb();
 
-  const admin = await User.findOne({ email: adminEmail });
+  const admin = await User.findOne({ email: adminEmail, role: "admin" });
   if (!admin) {
     throw new Error("Admin user not found. Run npm run admin:reset --prefix backend first.");
   }
 
   let created = 0;
-  let updated = 0;
+  const documents = weeklyPredictions.map((market) => new Prediction({
+    ...market,
+    status: "open",
+    result: null,
+    createdBy: admin._id
+  }));
+  for (const document of documents) await document.validate();
 
-  for (const market of weeklyPredictions) {
-    const existing = await Prediction.findOne({ title: market.title });
-
-    if (existing) {
-      await Prediction.updateOne(
-        { _id: existing._id },
-        {
-          $set: {
-            description: market.description,
-            category: market.category,
-            deadline: market.deadline,
-            resolutionDate: market.resolutionDate,
-            resolutionSource: market.resolutionSource,
-            resolutionCriteria: market.resolutionCriteria,
-            automaticResolution: market.automaticResolution || null,
-            pointsValue: market.pointsValue,
-            status: existing.status === "resolved" ? existing.status : market.status
-          }
-        },
-        { runValidators: true }
-      );
-      updated += 1;
-    } else {
-      await Prediction.create({
-        ...market,
-        createdBy: admin._id
-      });
-      created += 1;
-    }
+  for (const document of documents) {
+    const result = await Prediction.updateOne(
+      { title: document.title },
+      { $setOnInsert: { ...document.toObject(), createdAt: now, updatedAt: now } },
+      { upsert: true, timestamps: false }
+    );
+    created += result.upsertedCount;
   }
 
   console.log("Weekly markets are ready");
   console.log(`Created: ${created}`);
-  console.log(`Updated: ${updated}`);
+  console.log(`Existing markets unchanged: ${documents.length - created}`);
   console.log("No users, votes, points, or history were deleted.");
 };
 

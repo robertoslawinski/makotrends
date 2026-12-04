@@ -4,6 +4,9 @@ const fridayClose = atUtc("2026-10-30T18:00");
 const fridaySnapshotClose = atUtc("2026-10-30T17:55");
 const weekendResolution = atUtc("2026-10-31T12:00");
 
+// Set to the next round's Sunday 12:00 UTC when replacing the batch below.
+export const weeklyRoundOpensAt = null;
+
 export const weeklyPredictions = [
   {
     title: "Will the Fed leave its target rate unchanged on Oct 28, 2026?",
