@@ -1,122 +1,79 @@
 const atUtc = (isoDateTime) => new Date(`${isoDateTime}:00.000Z`);
 
-const fridayClose = atUtc("2026-10-30T18:00");
-const fridaySnapshotClose = atUtc("2026-10-30T17:55");
-const weekendResolution = atUtc("2026-10-31T12:00");
+export const weeklyRoundOpensAt = atUtc("2026-12-13T12:00");
 
-// Set to the next round's Sunday 12:00 UTC when replacing the batch below.
-export const weeklyRoundOpensAt = null;
-
+// Primary schedules and Coinbase market data verified on 2026-12-08.
+// Resolution is editorial; unavailable evidence must not be treated as NO.
 export const weeklyPredictions = [
   {
-    title: "Will the Fed leave its target rate unchanged on Oct 28, 2026?",
-    description:
-      "A macro market on whether the Federal Reserve holds rates steady at its October meeting.",
+    title: "Will the Bank of England hold Bank Rate unchanged on Dec 17, 2026?",
+    description: "Will the December MPC decision leave the UK policy rate unchanged?",
     category: "Economy",
-    deadline: atUtc("2026-10-28T17:45"),
-    resolutionDate: atUtc("2026-10-28T20:00"),
-    resolutionSource: "Federal Reserve FOMC statement: federalreserve.gov/monetarypolicy/fomccalendars.htm",
-    resolutionCriteria:
-      "Resolves YES if the Oct 27-28 FOMC statement leaves the federal funds target range unchanged from the range in effect immediately before the meeting. Resolves NO if either bound of the target range changes. Voting closes before the scheduled statement.",
+    deadline: atUtc("2026-12-17T11:45"),
+    resolutionDate: atUtc("2026-12-17T16:00"),
+    resolutionSource: "https://www.bankofengland.co.uk/monetary-policy-summary-and-minutes/2026/december-2026 ; schedule: https://www.bankofengland.co.uk/events/upcoming-events",
+    resolutionCriteria: "Use the Bank Rate decision in the official MPC summary published on Dec 17, 2026, scheduled for 12:00 UTC. YES if the announced Bank Rate equals the rate in effect immediately before that decision; NO if it is higher or lower. Compare numerical rates, irrespective of the vote split. If the decision is delayed or unavailable, leave unresolved until the official decision is available.",
+    automaticResolution: null,
     pointsValue: 10,
     status: "open"
   },
   {
-    title: "Will Brent crude settle at or above $115 on Oct 30, 2026?",
-    description:
-      "A weekly energy signal on whether elevated Middle East supply risk keeps Brent above $115.",
-    category: "Oil",
-    deadline: fridayClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "ICE Brent front-month settlement, cross-checked with FT Markets or Reuters",
-    resolutionCriteria:
-      "Resolves YES if the official Oct 30 settlement price for the front-month ICE Brent crude contract is at least $115.00 per barrel. Intraday trades do not count. Resolves NO if the settlement is below $115.00.",
+    title: "Will the ECB hold its deposit facility rate unchanged on Dec 17, 2026?",
+    description: "Will the December ECB decision leave its deposit facility rate unchanged?",
+    category: "Economy",
+    deadline: atUtc("2026-12-17T13:00"),
+    resolutionDate: atUtc("2026-12-17T16:00"),
+    resolutionSource: "https://www.ecb.europa.eu/press/govcdec/mopo/html/index.en.html ; schedule: https://www.ecb.europa.eu/press/calendars/mgcgc/html/index.en.html",
+    resolutionCriteria: "Use the official Dec 17, 2026 monetary policy decision, scheduled for 14:15 CET (13:15 UTC). YES if the announced deposit facility rate equals the rate in effect immediately before the decision; NO if it is higher or lower. Use the rate announced for implementation, even if its effective date is later. Other ECB policy rates do not count. If the decision is delayed or unavailable, leave unresolved until official evidence is available.",
+    automaticResolution: null,
     pointsValue: 10,
     status: "open"
   },
   {
-    title: "Will Bitcoin be at or above $82,000 at 18:00 UTC on Oct 30, 2026?",
-    description:
-      "A crypto momentum market on whether Bitcoin holds above the center of its current trading range.",
+    title: "Will Manchester United beat Crystal Palace on Dec 13, 2026?",
+    description: "Will Manchester United win their away Premier League fixture at Crystal Palace?",
+    category: "Sports",
+    deadline: atUtc("2026-12-13T18:45"),
+    resolutionDate: atUtc("2026-12-14T12:00"),
+    resolutionSource: "https://www.premierleague.com/en/matches/premier-league/2026-27/matchweek-15 ; fixture schedule: https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+    resolutionCriteria: "For Crystal Palace v Manchester United scheduled on Dec 13, 2026 at 19:00 UTC, use the Premier League official full-time result after regulation plus stoppage time. YES if Manchester United score more goals; NO if the match is drawn or Crystal Palace win. If postponed, cancelled, abandoned without a final official result, or moved before the voting deadline, leave unresolved for editorial review; do not score missing evidence as NO.",
+    automaticResolution: null,
+    pointsValue: 10,
+    status: "open"
+  },
+  {
+    title: "Will Tottenham Hotspur beat Hull City on Dec 14, 2026?",
+    description: "Will Tottenham win their Monday away Premier League fixture at Hull City?",
+    category: "Sports",
+    deadline: atUtc("2026-12-14T19:45"),
+    resolutionDate: atUtc("2026-12-15T12:00"),
+    resolutionSource: "https://www.premierleague.com/en/matches/premier-league/2026-27/matchweek-15 ; fixture schedule: https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
+    resolutionCriteria: "For Hull City v Tottenham Hotspur scheduled on Dec 14, 2026 at 20:00 UTC, use the Premier League official full-time result after regulation plus stoppage time. YES if Tottenham score more goals; NO if the match is drawn or Hull City win. If postponed, cancelled, abandoned without a final official result, or moved before the voting deadline, leave unresolved for editorial review; do not score missing evidence as NO.",
+    automaticResolution: null,
+    pointsValue: 10,
+    status: "open"
+  },
+  {
+    title: "Will Bitcoin close at or above $47,500 in the Dec 18, 2026 18:00 UTC minute?",
+    description: "Will the Coinbase BTC-USD one-minute close reach $47,500 at the weekly observation?",
     category: "Crypto",
-    deadline: fridaySnapshotClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "Coinbase BTC-USD one-minute candle, cross-checked with CoinGecko",
-    resolutionCriteria:
-      "Resolves YES if the Coinbase BTC-USD one-minute candle beginning at 18:00 UTC on Oct 30 has a closing price of at least $82,000.00. Resolves NO if that candle closes below $82,000.00. If Coinbase data is unavailable, CoinGecko's recorded USD price at 18:00 UTC is used.",
-    automaticResolution: {
-      enabled: true,
-      provider: "coinbase-candle",
-      symbol: "BTC-USD",
-      observationTime: atUtc("2026-10-30T18:00"),
-      operator: "gte",
-      threshold: 82000
-    },
+    deadline: atUtc("2026-12-18T17:55"),
+    resolutionDate: atUtc("2026-12-18T20:00"),
+    resolutionSource: "https://api.exchange.coinbase.com/products/BTC-USD/candles?start=2026-12-18T18%3A00%3A00Z&end=2026-12-18T18%3A01%3A00Z&granularity=60 ; schema: https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+    resolutionCriteria: "Use only the Coinbase Exchange BTC-USD candle with granularity 60 and start timestamp Dec 18, 2026 18:00:00 UTC, covering [18:00:00, 18:01:00) UTC. The close is array index 4, the last trade in that minute. YES if close >= 47500.00 USD; NO if close < 47500.00 USD. Intraday highs, other minutes and other exchanges do not count. If the exact candle is unavailable, leave unresolved and retry the same source; do not substitute another price.",
+    automaticResolution: null,
     pointsValue: 10,
     status: "open"
   },
   {
-    title: "Will the Nasdaq Composite close above 25,955.34 on Oct 30, 2026?",
-    description:
-      "A technology sentiment market on whether the Nasdaq finishes the new week above its Oct 23 close.",
-    category: "Markets",
-    deadline: fridayClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "Nasdaq official Composite close, cross-checked with AP or MarketWatch",
-    resolutionCriteria:
-      "Resolves YES if the official Nasdaq Composite closing value on Oct 30 is greater than 25,955.34. Resolves NO if it is equal to or below 25,955.34. Closing values, not intraday highs, determine the result.",
-    pointsValue: 10,
-    status: "open"
-  },
-  {
-    title: "Will Democrats lead the RCP generic ballot average by 8+ points on Oct 30?",
-    description:
-      "A US midterm signal on whether the Democratic generic-ballot advantage remains at least eight points.",
-    category: "Politics",
-    deadline: fridaySnapshotClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "RealClearPolitics 2026 Generic Congressional Vote polling average",
-    resolutionCriteria:
-      "Resolves YES if the RealClearPolitics generic congressional ballot average displayed at 18:00 UTC on Oct 30 shows Democrats ahead of Republicans by at least 8.0 percentage points. Resolves NO if the lead is below 8.0 points or Republicans lead.",
-    pointsValue: 10,
-    status: "open"
-  },
-  {
-    title: "Will Wan 3.0 remain #1 on the Artificial Analysis video leaderboard on Oct 30?",
-    description:
-      "An AI media signal on whether Alibaba's model keeps the top overall text-to-video quality ranking.",
-    category: "AI",
-    deadline: fridaySnapshotClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "Artificial Analysis AA-Video-T2V v2.1 Overall leaderboard",
-    resolutionCriteria:
-      "Resolves YES if Wan 3.0 is listed at rank 1 on the Artificial Analysis Text to Video Overall leaderboard at 18:00 UTC on Oct 30. A tied range still counts only if Wan 3.0 occupies the displayed number-one row. Resolves NO otherwise.",
-    pointsValue: 10,
-    status: "open"
-  },
-  {
-    title: "Will 'Housewife' remain #1 on Spotify's Global Daily chart dated Oct 29?",
-    description:
-      "A culture momentum market on whether Tate McRae holds the world's most-streamed daily song position.",
-    category: "Culture",
-    deadline: atUtc("2026-10-29T23:55"),
-    resolutionDate: weekendResolution,
-    resolutionSource: "Spotify Charts Daily Top Songs Global for Oct 29, 2026",
-    resolutionCriteria:
-      "Resolves YES if Tate McRae's 'Housewife' is number 1 on Spotify's official Daily Top Songs Global chart dated Oct 29, 2026. Resolves NO if another track is number 1. The final published chart is authoritative.",
-    pointsValue: 10,
-    status: "open"
-  },
-  {
-    title: "Will an AI assistant rank #1 among US free iPhone apps on Oct 30?",
-    description:
-      "A consumer adoption signal on whether a leading AI assistant reaches the top of the US App Store.",
-    category: "Consumer Tech",
-    deadline: fridaySnapshotClose,
-    resolutionDate: weekendResolution,
-    resolutionSource: "Apple US App Store Top Free iPhone Apps, archived by AppToday or App Chart Archive",
-    resolutionCriteria:
-      "Resolves YES if ChatGPT, Claude, Google Gemini, or Muse from Meta is ranked number 1 in the US Top Free iPhone Apps chart at 18:00 UTC on Oct 30. Resolves NO if another app is number 1. Games and paid-app charts do not count.",
+    title: "Will Ether close at or above $1,450 in the Dec 18, 2026 18:00 UTC minute?",
+    description: "Will the Coinbase ETH-USD one-minute close reach $1,450 at the weekly observation?",
+    category: "Crypto",
+    deadline: atUtc("2026-12-18T17:55"),
+    resolutionDate: atUtc("2026-12-18T20:00"),
+    resolutionSource: "https://api.exchange.coinbase.com/products/ETH-USD/candles?start=2026-12-18T18%3A00%3A00Z&end=2026-12-18T18%3A01%3A00Z&granularity=60 ; schema: https://docs.cdp.coinbase.com/api-reference/exchange-api/rest-api/products/get-product-candles",
+    resolutionCriteria: "Use only the Coinbase Exchange ETH-USD candle with granularity 60 and start timestamp Dec 18, 2026 18:00:00 UTC, covering [18:00:00, 18:01:00) UTC. The close is array index 4, the last trade in that minute. YES if close >= 1450.00 USD; NO if close < 1450.00 USD. Intraday highs, other minutes and other exchanges do not count. If the exact candle is unavailable, leave unresolved and retry the same source; do not substitute another price.",
+    automaticResolution: null,
     pointsValue: 10,
     status: "open"
   }
