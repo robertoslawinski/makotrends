@@ -105,7 +105,11 @@ does not create duplicates.
 
 The hourly GitHub Actions workflow in `.github/workflows/market-maintenance.yml`
 closes expired markets and resolves markets that have an approved automatic
-provider. Add the production `MONGODB_URI` as a GitHub Actions repository secret
+provider. It also permanently deletes markets once their voting deadline is at
+least seven days old, including unresolved markets and their associated votes.
+Deletion is transactional; user points, correct predictions, and total prediction
+statistics already awarded remain unchanged. Cleanup also runs when its code is
+pushed to `main`. Add the production `MONGODB_URI` as a GitHub Actions repository secret
 before enabling the workflow. It never needs the admin password.
 
 Point awards are applied inside a MongoDB transaction. Repeated or concurrent

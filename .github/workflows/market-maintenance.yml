@@ -1,6 +1,12 @@
 name: Market maintenance
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/market-maintenance.yml"
+      - "backend/src/services/expiredMarketCleanupService.js"
+      - "backend/src/scripts/runMarketMaintenance.js"
   schedule:
     - cron: "17 * * * *"
   workflow_dispatch:
@@ -33,12 +39,15 @@ jobs:
       - name: Install backend dependencies
         run: npm ci --omit=dev
 
-      - name: Close and resolve due markets
+      - name: Test backend
+        run: npm test
+
+      - name: Delete expired markets, close and resolve due markets
         env:
           MONGODB_URI: ${{ secrets.MONGODB_URI }}
         run: |
           if [ -z "$MONGODB_URI" ]; then
-            echo "::warning::Add the MONGODB_URI repository secret to enable market maintenance."
-            exit 0
+            echo "::error::Add the MONGODB_URI repository secret to enable market maintenance."
+            exit 1
           fi
           npm run markets:maintain

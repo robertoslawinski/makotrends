@@ -4,12 +4,19 @@ import { connectDb } from "../config/db.js";
 import Prediction from "../models/Prediction.js";
 import { resolveAutomatically } from "../services/automaticResolutionService.js";
 import { settlePrediction } from "../services/predictionSettlementService.js";
+import { purgeExpiredMarkets } from "../services/expiredMarketCleanupService.js";
 
 dotenv.config();
 
 const runMaintenance = async () => {
   await connectDb();
   const now = new Date();
+
+  // Remove expired history first so unavailable old resolution sources cannot
+  // prevent retention cleanup. No user points or aggregate stats are changed.
+  const cleanup = await purgeExpiredMarkets({ now });
+  console.log(`Expired markets deleted (7-day retention): ${cleanup.marketsDeleted}`);
+  console.log(`Associated votes deleted: ${cleanup.votesDeleted}`);
 
   const closed = await Prediction.updateMany(
     { status: "open", deadline: { $lte: now } },
