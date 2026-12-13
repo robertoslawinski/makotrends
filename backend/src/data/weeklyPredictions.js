@@ -2,7 +2,7 @@ const atUtc = (isoDateTime) => new Date(`${isoDateTime}:00.000Z`);
 
 export const weeklyRoundOpensAt = atUtc("2026-12-13T12:00");
 
-// Primary schedules and Coinbase market data verified on 2026-12-08.
+// Primary schedules and Coinbase market data verified on 2026-12-13.
 // Resolution is editorial; unavailable evidence must not be treated as NO.
 export const weeklyPredictions = [
   {
@@ -30,13 +30,13 @@ export const weeklyPredictions = [
     status: "open"
   },
   {
-    title: "Will Manchester United beat Crystal Palace on Dec 13, 2026?",
-    description: "Will Manchester United win their away Premier League fixture at Crystal Palace?",
+    title: "Will Hull City v Tottenham Hotspur have at least three goals on Dec 14, 2026?",
+    description: "Will the combined full-time goal total reach three in Monday's Premier League fixture?",
     category: "Sports",
-    deadline: atUtc("2026-12-13T18:45"),
-    resolutionDate: atUtc("2026-12-14T12:00"),
+    deadline: atUtc("2026-12-14T19:45"),
+    resolutionDate: atUtc("2026-12-15T12:00"),
     resolutionSource: "https://www.premierleague.com/en/matches/premier-league/2026-27/matchweek-15 ; fixture schedule: https://www.premierleague.com/en/news/4675097/all-380-fixtures-for-2026-27",
-    resolutionCriteria: "For Crystal Palace v Manchester United scheduled on Dec 13, 2026 at 19:00 UTC, use the Premier League official full-time result after regulation plus stoppage time. YES if Manchester United score more goals; NO if the match is drawn or Crystal Palace win. If postponed, cancelled, abandoned without a final official result, or moved before the voting deadline, leave unresolved for editorial review; do not score missing evidence as NO.",
+    resolutionCriteria: "For Hull City v Tottenham Hotspur scheduled on Dec 14, 2026 at 20:00 UTC, use the Premier League official full-time result after regulation plus stoppage time. YES if the two teams score at least three goals combined; NO if their combined total is zero, one or two. If postponed, cancelled, abandoned without a final official result, or moved before the voting deadline, leave unresolved for editorial review; do not score missing evidence as NO.",
     automaticResolution: null,
     pointsValue: 10,
     status: "open"
